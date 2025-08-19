@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ridwan — Professional Responsive Website</title>
+  <meta name="description" content="A production‑ready, mobile‑first website template with SEO, accessibility, dark mode, and offline support (PWA)." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Professional Responsive Website" />
+  <meta property="og:description" content="Production‑ready website template that works on every device." />
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=10" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230ea5e9'/><text x='50' y='68' font-size='64' text-anchor='middle' fill='white' font-family='Arial, Helvetica, sans-serif'>S</text></svg>"> 
+
+  <style>
+    /* === Reset & Variables === */
+    *,*::before,*::after{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+    img,svg,video{max-width:100%;height:auto;display:block}
+    input,button,textarea,select{font:inherit;color:inherit}
+    :root{
+      --bg:#0b1020;--surface:#0f172a;--text:#e5e7eb;--muted:#94a3b8;
+      --brand:#38bdf8;--brand-2:#0ea5e9;--ring:rgba(56,189,248,.45);
+      --ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+      --radius:18px;--shadow:0 10px 30px rgba(0,0,0,.25);
+      --container:1200px;--space-2:.75rem;--space-3:1rem;--space-4:1.5rem;--space-6:2rem;--space-8:3rem;--space-12:5rem;
+      --fs-1:clamp(2.2rem,6vw,3.4rem);--fs-2:clamp(1.15rem,2.5vw,1.5rem);--fs-3:1rem
+    }
+    @media (prefers-color-scheme: light){:root{--bg:#ffffff;--surface:#f8fafc;--text:#0f172a;--muted:#475569}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+    /* === Layout === */
+    .container{width:min(100% - 2rem,var(--container));margin-inline:auto}
+    section{padding-block:var(--space-12)}
+    .grid{display:grid;gap:var(--space-4)}
+
+    /* === Header/Nav === */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(8px);background:color-mix(in oklab,var(--bg) 85%, transparent);border-bottom:1px solid rgba(148,163,184,.25)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .brand-badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--brand),#8b5cf6)}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav a{text-decoration:none;color:var(--text);opacity:.9;padding:.5rem .7rem;border-radius:10px}
+    nav a:hover{background:rgba(148,163,184,.18)}
+    .menu-btn{display:none}
+    @media (max-width: 900px){
+      nav ul{display:none;position:absolute;right:1rem;top:58px;background:var(--surface);border:1px solid rgba(148,163,184,.3);border-radius:16px;padding:.6rem;width:min(92vw,360px);box-shadow:var(--shadow)}
+      nav ul.open{display:block}
+      .menu-btn{display:inline-flex}
+    }
+
+    /* === UI === */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.1rem;border-radius:14px;text-decoration:none;font-weight:700;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+    .btn-ghost{background:transparent;border-color:rgba(148,163,184,.35)}
+    .badge{display:inline-block;padding:.35rem .65rem;border-radius:999px;font-size:.75rem;background:rgba(56,189,248,.12);color:var(--brand);border:1px solid rgba(56,189,248,.35)}
+    .card{background:linear-gradient(180deg,color-mix(in oklab,var(--surface) 88%, transparent),color-mix(in oklab,var(--surface) 95%, transparent));border:1px solid rgba(148,163,184,.22);border-radius:22px;padding:var(--space-4)}
+
+    /* === Hero === */
+    .hero{padding-block:var(--space-12);background:radial-gradient(1100px 550px at 50% -10%, color-mix(in oklab,var(--brand) 20%, transparent), transparent), linear-gradient(180deg, rgba(56,189,248,.07), transparent 30%)}
+    .hero h1{font-size:var(--fs-1);line-height:1.1;margin:0 0 var(--space-3);letter-spacing:-.02em}
+    .hero p{font-size:var(--fs-2);color:var(--muted);margin:0 0 var(--space-6)}
+
+    /* === Features === */
+    .features{grid-template-columns:repeat(12,1fr)}
+    .features>article{grid-column:span 4}
+    @media (max-width: 900px){.features>article{grid-column:span 6}}
+    @media (max-width: 600px){.features>article{grid-column:span 12}}
+
+    /* === Portfolio === */
+    .portfolio-grid{grid-template-columns:repeat(12,1fr)}
+    .project{grid-column:span 4;display:flex;flex-direction:column;gap:.8rem}
+    @media (max-width: 1000px){.project{grid-column:span 6}}
+    @media (max-width: 650px){.project{grid-column:span 12}}
+    .shot{overflow:hidden;border-radius:18px;border:1px solid rgba(148,163,184,.25)}
+    .shot img{width:100%;transition:transform .5s ease}
+    .shot:hover img{transform:scale(1.04)}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .stack{display:flex;flex-wrap:wrap;gap:.35rem}
+    .chip{font-size:.75rem;padding:.25rem .5rem;border-radius:999px;border:1px solid rgba(148,163,184,.35);color:var(--muted)}
+
+    /* === Pricing === */
+    .pricing{display:grid;gap:var(--space-4);grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 920px){.pricing{grid-template-columns:1fr}}
+    .price{padding:var(--space-6);text-align:center}
+    .price .value{font-weight:900;font-size:clamp(2rem,4.5vw,3rem)}
+
+    /* === Contact === */
+    .field{display:flex;flex-direction:column;gap:.4rem}
+    .input, textarea{background:color-mix(in oklab,var(--surface) 88%, transparent);border:1px solid rgba(148,163,184,.35);border-radius:12px;padding:.9rem 1rem;color:var(--text)}
+    .input:focus, textarea:focus{outline:3px solid var(--ring);border-color:var(--brand-2)}
+
+    /* === Footer === */
+    footer{border-top:1px solid rgba(148,163,184,.25);padding-block:var(--space-6)}
+    .footer-grid{display:grid;gap:var(--space-3);grid-template-columns:2fr 1fr 1fr}
+    @media (max-width: 900px){.footer-grid{grid-template-columns:1fr}}
+    .legal{font-size:.92rem;color:var(--muted)}
+    .credit{font-style:italic;color:color-mix(in oklab,var(--muted) 90%, transparent)}
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">R</div>
+        <span>Ridwan</span>
+      </div>
+      <button class="btn btn-ghost menu-btn" aria-expanded="false" aria-controls="nav-menu" id="menuButton">☰ <span class="sr-only">Menu</span></button>
+      <nav>
+        <ul id="nav-menu" role="menubar">
+          <li role="none"><a role="menuitem" href="#features">Features</a></li>
+          <li role="none"><a role="menuitem" href="#portfolio">Portfolio</a></li>
+          <li role="none"><a role="menuitem" href="#pricing">Pricing</a></li>
+          <li role="none"><a role="menuitem" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Original</span>
+        <h1>Build a professional website that works on every device.</h1>
+        <p>Mobile‑first, blazing fast, accessible, SEO‑ready, and even works offline. Ship with confidence.</p>
+        <div class="grid" style="grid-template-columns:auto auto;gap:.8rem;width:fit-content">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-ghost" href="#portfolio">See portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container grid features">
+        <article class="card"><h3>Responsive by Design</h3><p class="muted">CSS Grid + Flexbox layouts adapt from small phones to large desktops.</p></article>
+        <article class="card"><h3>Performance</h3><p class="muted">Lazy images, compressed SVGs, and minimal JavaScript for sub‑second loads.</p></article>
+        <article class="card"><h3>Accessibility</h3><p class="muted">Keyboard navigation, focus rings, ARIA landmarks, reduced‑motion support.</p></article>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="container">
+        <h2 style="margin:0 0 var(--space-6)">Selected Work</h2>
+        <div class="grid portfolio-grid">
+          <!-- Project 1 -->
+          <article class="project">
+            <a class="shot" href="#" aria-label="Open E‑commerce storefront case study">
+              <img loading="lazy" src="https://picsum.photos/seed/storefront/1200/800" alt="Screenshot: modern e‑commerce storefront" srcset="https://picsum.photos/seed/storefront/600/400 600w, https://picsum.photos/seed/storefront/900/600 900w, https://picsum.photos/seed/storefront/1200/800 1200w" sizes="(max-width: 650px) 100vw, 33vw" />
+            </a>
+            <div class="meta">
+              <h3 style="margin:.2rem 0">E‑commerce Storefront</h3>
+              <div class="stack"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+            </div>
+            <p class="muted">Conversion‑focused storefront with sticky cart, fast search, and seamless checkout. Lighthouse 95+.</p>
+            <div>
+              <a class="btn btn-ghost" href="#">Live Demo</a>
+              <a class="btn btn-primary" href="#">Case Study</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project">
+            <a class="shot" href="#" aria-label="Open analytics dashboard case study">
+              <img loading="lazy" src="https://picsum.photos/seed/analytics/1200/800" alt="Screenshot: analytics dashboard" srcset="https://picsum.photos/seed/analytics/600/400 600w, https://picsum.photos/seed/analytics/900/600 900w, https://picsum.photos/seed/analytics/1200/800 1200w" sizes="(max-width: 650px) 100vw, 33vw" />
+            </a>
+            <div class="meta">
+              <h3 style="margin:.2rem 0">Business Analytics</h3>
+              <div class="stack"><span class="chip">Charts</span><span class="chip">API</span><span class="chip">SPA</span></div>
+            </div>
+            <p class="muted">Real‑time KPIs with role‑based access, exportable reports, and keyboard shortcuts.</p>
+            <div>
+              <a class="btn btn-ghost" href="#">Live Demo</a>
+              <a class="btn btn-primary" href="#">Case Study</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project">
+            <a class="shot" href="#" aria-label="Open portfolio builder case study">
+              <img loading="lazy" src="https://picsum.photos/seed/landing/1200/800" alt="Screenshot: elegant landing page" srcset="https://picsum.photos/seed/landing/600/400 600w, https://picsum.photos/seed/landing/900/600 900w, https://picsum.photos/seed/landing/1200/800 1200w" sizes="(max-width: 650px) 100vw, 33vw" />
+            </a>
+            <div class="meta">
+              <h3 style="margin:.2rem 0">Creative Landing Page</h3>
+              <div class="stack"><span class="chip">SEO</span><span class="chip">A11y</span><span class="chip">PWA</span></div>
+            </div>
+            <p class="muted">High‑impact hero, testimonials, and pricing. Fully accessible and SEO‑optimized.</p>
+            <div>
+              <a class="btn btn-ghost" href="#">Live Demo</a>
+              <a class="btn btn-primary" href="#">Case Study</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container pricing">
+        <article class="card price">
+          <h3>Starter</h3>
+          <div class="value">$350</div>
+          <p class="muted">Perfect for a one‑page site or landing page.</p>
+          <ul class="muted" style="list-style:none;padding:0;margin:var(--space-3) 0 0">
+            <li>1 responsive page</li><li>Basic SEO</li><li>Fast hosting setup</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" aria-label="Choose Starter">Choose plan</a>
+        </article>
+        <article class="card price" style="border-color:color-mix(in oklab,var(--brand) 45%, white)">
+          <h3>Business</h3>
+          <div class="value">$1000</div>
+          <p class="muted">Full website with blog and analytics.</p>
+          <ul class="muted" style="list-style:none;padding:0;margin:var(--space-3) 0 0">
+            <li>Up to 6 pages</li><li>Blog ready</li><li>On‑page SEO + analytics</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" aria-label="Choose Business">Choose plan</a>
+        </article>
+        <article class="card price">
+          <h3>Custom</h3>
+          <div class="value">Let’s talk</div>
+          <p class="muted">For complex features or integrations.</p>
+          <ul class="muted" style="list-style:none;padding:0;margin:var(--space-3) 0 0">
+            <li>Custom UI/UX</li><li>APIs & automations</li><li>Ongoing support</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" aria-label="Choose Custom">Choose plan</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container grid" style="grid-template-columns:1.1fr 1fr;gap:var(--space-8);align-items:start">
+        <div>
+          <h2 id="contact-title" style="margin-top:0">Tell me about your project</h2>
+          <p class="muted">I usually reply within 24 hours. Your email is safe.</p>
+          <form id="contactForm" novalidate>
+            <div class="field"><label for="Ridwan">Name</label><input class="input" id="name" name="name" type="text" placeholder="Jane Doe" required /><small class="muted" id="nameHelp"></small></div>
+            <div class="field"><label for="sharafadeenridwan82@gmail.com">Email</label><input class="input" id="email" name="email" type="email" placeholder="jane@company.com" required /><small class="muted" id="emailHelp"></small></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="What do you need?" required></textarea><small class="muted" id="messageHelp"></small></div>
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="muted" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <aside class="card">
+          <h3>Why work with me</h3>
+          <ul>
+            <li>10+ years building websites</li>
+            <li>Core Web Vitals optimized</li>
+            <li>Clear, friendly communication</li>
+          </ul>
+          <div style="margin-top:var(--space-4)">
+            <a class="btn btn-ghost" href="tel:+2349034425805">📞 +234 9034425805</a>
+            <a class="btn btn-ghost" href="mailto:sharafadeenridwan82@gmail.com">✉️ sharafadeenridwan82@gmail.com</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" style="text-align:center;padding-block:var(--space-12)">
+      <div class="container">
+        <h2>Ready to look professional everywhere?</h2>
+        <p class="muted">Launch a beautiful, responsive website this week.</p>
+        <a class="btn btn-primary" href="#contact">Get started</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.5rem"><div class="brand-badge" aria-hidden="true">R</div><span>Ridwan</span></div>
+        <p class="legal">© <span id="year"></span> Ridwan. All rights reserved.</p>
+        <p class="credit">Designed by Sharafadeen Ridwan</p>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <ul class="legal" style="list-style:none;padding:0;margin:.5rem 0 0">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Legal</strong>
+        <ul class="legal" style="list-style:none;padding:0;margin:.5rem 0 0">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuButton');
+    const menu = document.getElementById('nav-menu');
+    menuBtn?.addEventListener('click', ()=>{
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form validation (client-side example)
+    const $ = (id)=>document.getElementById(id);
+    const form = $('contactForm');
+    form?.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name = $('name'); const email = $('email'); const message = $('message');
+      $('nameHelp').textContent=''; $('emailHelp').textContent=''; $('messageHelp').textContent='';
+      let ok = true;
+      if(!name.value.trim()){ $('nameHelp').textContent='Please enter your name.'; ok=false }
+      if(!email.validity.valid){ $('emailHelp').textContent='Please use a valid email.'; ok=false }
+      if(message.value.trim().length < 10){ $('messageHelp').textContent='Please write at least 10 characters.'; ok=false }
+      const status = $('formStatus');
+      if(!ok){ status.textContent='Please fix the highlighted fields.'; status.style.color='var(--warn)'; return }
+      status.textContent='Sending…';
+      setTimeout(()=>{ status.textContent='Thanks! I\'ll get back to you shortly.'; form.reset(); }, 700);
+    });
+
+    // ===== Minimal PWA: add manifest + service worker at runtime =====
+    const manifest = {
+      name: 'Ridwan — Professional Website',
+      short_name: 'Ridwan',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#0f172a',
+      theme_color: '#0f172a',
+      icons: [
+        { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFElEQVQoU2NkYGD4z0AEYBxVSFUAAGc0AQ+o2Qe7AAAAAElFTkSuQmCC', sizes: '192x192', type: 'image/png' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('link');
+    link.rel = 'manifest'; link.href = url; document.head.appendChild(link);
+
+    // Service worker (offline cache for static assets)
+    if('serviceWorker' in navigator){
+      const swCode = `
+        const CACHE = 'site-cache-v1';
+        const ASSETS = ['.', '/', '/index.html'];
+        self.addEventListener('install', e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())) });
+        self.addEventListener('activate', e=>{ e.waitUntil(self.clients.claim()) });
+        self.addEventListener('fetch', e=>{
+          e.respondWith(
+            caches.match(e.request).then(r=> r || fetch(e.request).then(resp=>{
+              const copy = resp.clone(); caches.open(CACHE).then(c=>c.put(e.request, copy)); return resp;
+            }).catch(()=>caches.match('.')))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], {type:'text/javascript'});
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl);
+    }
+  </script>
+
+  <!-- Structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sharafadeen Ridwan",
+    "url": "https://example.com",
+    "jobTitle": "Web Developer",
+    "sameAs": ["https://github.com/yourusername"]
+  }
+  </script>
+</body>
+</html>
